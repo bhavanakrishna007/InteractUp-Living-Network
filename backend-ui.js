@@ -16,25 +16,61 @@ const rows=(items,fn,empty='No records yet.')=>items.length?'<div class="iu-list
 const item=(title,text,actions='')=>'<article class="iu-row"><div><strong>'+esc(title)+'</strong><p>'+esc(text)+'</p></div><div class="iu-actions">'+actions+'</div></article>';
 const signIn=()=>'<button class="cta" onclick="go(13)">Sign in / create account</button>';
 const check=(name,label)=>'<label class="iu-check"><input type="checkbox" name="'+name+'"> '+esc(label)+'</label>';
-const pages=[5,6,7,10,11,12,13,14,16];let revision=0,profile=null,adminTab='announcements';
-function authMarkup(){
+const pages=[5,6,7,10,11,12,13,14,16];let revision=0,profile=null,adminTab='announcements',authMode='signin';
+function syncHeader(){
+ const nav=document.querySelector('body > header nav');
+ if(!nav||!A.configured)return;
+ let box=document.getElementById('iu-nav-account');
+ if(!box){box=document.createElement('div');box.id='iu-nav-account';box.className='iu-nav-account';nav.appendChild(box)}
+ const active=A.signedIn;
+ box.innerHTML='<button type="button" class="iu-nav-login">'+(active?'My account':'Sign in')+'</button>'+(active?'<button type="button" class="iu-nav-logout" aria-label="Sign out of your account"><span aria-hidden="true">↗</span> Logout</button>':'');
+ box.querySelector('.iu-nav-login').addEventListener('click',()=>go(13));
+ box.querySelector('.iu-nav-logout')?.addEventListener('click',async()=>{await globalLogout()});
+}
+async function globalLogout(){
+ try{await A.signOut()}catch(e){console.warn('Server sign-out failed; local session cleared.',e)}
+ finally{profile=null;authMode='signin';syncHeader();go(13)}
+}
+function accountHeader(admin=false){
+ const role=profile?.role==='admin'?'Administrator':profile?.role==='team'?'Team member':'Participant';
+ return '<div class="iu-account-head iu-account-v3">'+
+ '<div><p class="iu-workspace-heading">'+(admin?'InteractUp / Management':'InteractUp / My account')+'</p><h1>'+(admin?'Administration':'My workspace')+'</h1></div>'+
+ '<div class="iu-account-id"><div class="iu-avatar" aria-hidden="true">'+(profile?.role==='admin'?'A':profile?.role==='team'?'T':'M')+'</div>'+
+ '<div><strong class="iu-account-role">'+role+'</strong><p class="iu-account-meta">'+esc(profile?.alias||'Account')+'</p></div>'+
+ '<div class="iu-account-actions">'+(admin?'<button type="button" class="iu-outline" onclick="go(13)">My account</button>':profile?.role==='admin'?'<button type="button" class="iu-outline" onclick="go(14)">Admin workspace</button>':'')+
+ '<button type="button" class="iu-outline iu-logout" data-iu="logout">Logout <span aria-hidden="true">↗</span></button></div></div></div>';
+}
+function authMarkup(admin=false){
  if(!A.configured)return note('Database not configured. Follow README.md to connect your own Supabase project. The original website links still work.');
- if(profile)return '<p>Signed in as <strong>'+esc(profile.alias)+'</strong> · '+esc(profile.role)+'</p>'+button('Sign out','logout');
- return form('auth',field('Email','email','email','autocomplete="email" maxlength="254"')+field('Password','password','password','autocomplete="current-password" minlength="12" maxlength="128"')+'<div class="iu-actions">'+submit('Sign in')+'<button type="submit" name="mode" value="signup">Create participant account</button></div>')+note('Use an account for this independent redesign, not your official InteractUp password. Email confirmation may be required.');
+ if(profile)return accountHeader(admin);
+ const signup=!admin&&authMode==='signup';
+ const login=form('auth',field('Email address','email','email','autocomplete="email" maxlength="254" placeholder="you@example.com"')+
+ '<label class="iu-pass-label">Password<div class="iu-pass-field"><input name="password" type="password" autocomplete="'+(signup?'new-password':'current-password')+'" minlength="'+(signup?12:8)+'" maxlength="128" placeholder="'+(signup?'At least 12 characters':'Enter your password')+'" required><button class="iu-password-toggle" type="button" data-iu="toggle-password" aria-pressed="false">Show</button></div></label>'+
+ '<button class="cta iu-auth-primary" type="submit" name="mode" value="'+(signup?'signup':'signin')+'">'+(signup?'Create account':'Sign in')+' <span aria-hidden="true">→</span></button>');
+ const modes=admin?'':'<div class="iu-auth-mode" aria-label="Account action">'+'<button type="button" data-iu="auth-mode" data-key="signin" aria-pressed="'+!signup+'">Sign in</button><button type="button" data-iu="auth-mode" data-key="signup" aria-pressed="'+signup+'">Create account</button>'+'</div>';
+ return '<div class="iu-auth-shell iu-auth-v3 '+(admin?'iu-auth-admin':'iu-auth-participant')+'"><div class="iu-auth-brand"><span class="iu-auth-mark" aria-hidden="true">✳</span><div><h1>'+(admin?'Lead with<br> <em>purpose.</em>':'Your network.<br><em>Your next move.</em>')+'</h1><p>'+(admin?'Manage the opportunities that move InteractUp forward.':'Meet people, find opportunities and build your next chapter.')+'</p></div></div><div class="iu-auth-panel"><div class="iu-auth-inner">'+modes+'<h2>'+(admin?'Administrator sign-in':signup?'Create your account':'Welcome back')+'</h2><p class="iu-auth-explain">'+(admin?'Access is reserved for authorised administrators.':signup?'Create an independent Living Network account.':'Enter your account details to continue.')+'</p>'+login+(admin?'<button type="button" class="iu-link" onclick="go(13)">Participant sign-in →</button>':signup?note('Email confirmation may be required. Do not reuse your official InteractUp password.'):'')+'</div></div></div>';
 }
 async function mount(){
- const p=page,run=++revision;if(!pages.includes(p))return;
+ const p=page,run=++revision;syncHeader();if(!pages.includes(p))return;
  const main=document.querySelector('main');if(!main)return;
  let h=document.createElement('div');h.id='iu-db';h.className='iu-connected';h.innerHTML=note('Loading…');
- main.insertBefore(h,main.querySelector('.after')||null);h.addEventListener('submit',onSubmit);h.addEventListener('click',onClick);
- try{profile=A.configured&&A.signedIn?await A.profile():null;if(run!==revision||!h.isConnected)return;await paint(h,p,run)}
+ if(A.configured&&(p===13||p===14)){
+  if(p===14){
+   // Once connected, replace the redundant static admin introduction with the actual workspace.
+   for(const x of [...main.children])if(!x.classList.contains('crumb')&&!x.classList.contains('after'))x.hidden=true;
+   main.classList.add('iu-admin-route');
+  }
+  const crumb=main.querySelector('.crumb');
+  if(crumb)crumb.after(h);else main.prepend(h);
+ }else main.insertBefore(h,main.querySelector('.after')||null);h.addEventListener('submit',onSubmit);h.addEventListener('click',onClick);
+ try{profile=A.configured&&A.signedIn?await A.profile():null;syncHeader();if(run!==revision||!h.isConnected)return;await paint(h,p,run)}
  catch(e){if(h.isConnected)h.innerHTML=section('Connection unavailable',note(e.message)+button('Retry','retry')+(A.signedIn?button('Sign out','logout'):'')+state)}
 }
 async function paint(h,p,run){
  if(!A.configured){h.innerHTML=section('Database-backed features',authMarkup());return}
  let content='';
  if(p===13){
-  content=section('Your account',authMarkup());
+  content=authMarkup(false);
   if(profile){
    let [apps,regs,cert,events]=await Promise.all([A.select('applications','order=created_at.desc'),A.select('registrations'),A.select('certificates','order=issued_at.desc'),A.select('events')]);
    const own=x=>x.user_id===profile.id;
@@ -47,7 +83,7 @@ async function paint(h,p,run){
    }else content+=section('Team access',note('Team membership needs administrator approval.'));
   }
  }else if(p===14){
-  content=section('Administrator sign-in',authMarkup());
+  content=authMarkup(true);
   if(profile?.role==='admin')content+=await adminMarkup();
   else if(profile)content+=section('Access restricted',note('Your account does not have the administrator role. Permissions are enforced by the database.'));
  }else if(p===5){
@@ -80,7 +116,7 @@ async function onSubmit(e){
  if(b)b.disabled=true;status(h,'Working…');let refresh=true;
  try{
   switch(type){
-   case 'auth':if(e.submitter?.value==='signup'){if(!await A.signUp(d.email,d.password)){f.reset();status(h,'Check your email to confirm your account, then sign in.');refresh=false;break}}else await A.signIn(d.email,d.password);f.reset();break;
+   case 'auth':if(e.submitter?.value==='signup'){if(page===14)throw Error('Use the participant account page to create an account.');if(d.password.length<12)throw Error('Choose a password of at least 12 characters.');if(!await A.signUp(d.email,d.password)){f.reset();status(h,'Check your email to confirm your account, then sign in.');refresh=false;break}}else await A.signIn(d.email,d.password);f.reset();break;
    case 'application':await A.insert('applications',{programme:d.programme,message:d.message});f.reset();status(h,'Application submitted. Track it in Team Login.');refresh=false;break;
    case 'verify':{if(!uuid.test(d.code))throw Error('Enter the complete verification code.');let a=await A.rpc('verify_certificate',{verification_code:d.code},false);h.querySelector('#iu-verification').textContent=a.length?(a[0].valid?'Valid: ':'Revoked: ')+a[0].title+' · '+date(a[0].issued_at):'No matching certificate.';status(h,'Verification complete.');refresh=false;break}
    case 'news':await A.insert('announcements',{title:d.title,category:d.category,body:d.body,published:d.published==='on'});break;
@@ -98,7 +134,9 @@ async function onClick(e){
  try{
   switch(action){
    case 'retry':break;
-   case 'logout':await A.signOut();break;
+   case 'auth-mode':{authMode=key==='signup'?'signup':'signin';let shell=h.querySelector('.iu-auth-shell');if(shell)shell.outerHTML=authMarkup(false);refresh=false;status(h,'');break}
+   case 'toggle-password':{const input=h.querySelector('input[name=password]');if(input){const show=input.type==='password';input.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-pressed',String(show))}refresh=false;status(h,'');break}
+   case 'logout':await globalLogout();return;
    case 'portal':go(12);return;
    case 'register':await A.insert('registrations',{event_id:findId(key)});break;
    case 'cancel-registration':await A.remove('registrations','event_id=eq.'+findId(key)+'&user_id=eq.'+id(profile.id));break;
@@ -121,20 +159,69 @@ async function onClick(e){
  }catch(err){status(h,err.message,true)}finally{b.disabled=false}
 }
 async function adminMarkup(){
- const tabs=['announcements','events','applications','members','tasks','results','certificates','gallery'];
- let body='<div class="iu-tabs">'+tabs.map(t=>'<button data-iu="admin-tab" data-key="'+t+'" aria-pressed="'+(adminTab===t)+'">'+esc(t[0].toUpperCase()+t.slice(1))+'</button>').join('')+'</div>';
- const memberOptions=async()=> (await A.select('profiles','order=created_at.desc')).map(x=>[x.id,x.alias+' · '+x.role]);
+ const tabGroups=[
+  ['Content',[['announcements','Announcements','≋'],['events','Events','□'],['gallery','Gallery','▧']]],
+  ['Community',[['applications','Applications','↗'],['members','Members','◎'],['tasks','Tasks','✓']]],
+  ['Recognition',[['results','Results','↗'],['certificates','Certificates','◇']]]
+ ];
+ const tabNames=Object.fromEntries(tabGroups.flatMap(g=>g[1].map(([k,n])=>[k,n])));
+ const nav='<aside class="iu-admin-nav" aria-label="Administration sections">'+tabGroups.map(([group,tabs])=>'<div class="iu-admin-nav-group"><h3>'+group+'</h3>'+tabs.map(([k,t,icon])=>'<button type="button" data-iu="admin-tab" data-key="'+k+'" aria-pressed="'+(adminTab===k)+'"><span class="iu-nav-symbol" aria-hidden="true">'+icon+'</span><span>'+t+'</span>'+(adminTab===k?'<span class="iu-nav-current" aria-hidden="true">›</span>':'')+'</button>').join('')+'</div>').join('')+'</aside>';
+ const profiles=async()=>A.select('profiles','order=created_at.desc');
+ const options=members=>members.map(x=>[x.id,x.alias+' · '+x.role]);
+ const mapNames=members=>Object.fromEntries(members.map(x=>[x.id,x.alias]));
+ const record=(title,detail,tag,actions='')=>'<div class="iu-record"><div class="iu-record-main"><strong>'+esc(title)+'</strong><p>'+esc(detail)+'</p></div><div class="iu-record-right">'+(tag?'<span class="iu-record-tag" data-state="'+esc(String(tag).toLowerCase())+'">'+esc(tag)+'</span>':'')+'<div class="iu-record-actions">'+actions+'</div></div></div>';
+ const collection=(name,list,fn,empty='No records yet.')=>'<div class="iu-collection"><div class="iu-collection-head"><h3>'+esc(name)+'</h3><span>'+list.length+'</span></div>'+(list.length?list.map(fn).join(''):'<div class="iu-empty"><span aria-hidden="true">—</span><p>'+esc(empty)+'</p></div>')+'</div>';
+ const composer=(title,body)=>'<div class="iu-composer"><h3>'+esc(title)+'</h3>'+body+'</div>';
+ let editor='',records='',description='';
  switch(adminTab){
-  case 'announcements':body+=form('news',field('Title','title','text','maxlength="160"')+field('Category','category','text','maxlength="60"')+area('Announcement','body',5000)+check('published','Publish now')+submit('Create announcement'))+rows(await A.select('announcements','order=created_at.desc'),x=>item(x.title,x.published?'Published':'Draft',button(x.published?'Unpublish':'Publish',x.published?'unpublish-news':'publish-news',x.id)));break;
-  case 'events':body+=form('event',field('Event title','title','text','maxlength="160"')+area('Description','description',5000)+field('Start time (your local timezone)','starts_at','datetime-local')+check('published','Publish now')+check('registration_open','Allow registration')+submit('Create event'))+rows(await A.select('events','order=starts_at.asc'),x=>item(x.title,date(x.starts_at)+' · '+(x.published?'Published':'Draft')+' · '+(x.registration_open?'Registration open':'Registration closed'),button(x.published?'Unpublish':'Publish',x.published?'unpublish-event':'publish-event',x.id)+button(x.registration_open?'Close registration':'Open registration',x.registration_open?'close-event':'open-event',x.id)))+'<h3>Registrations</h3>'+rows(await A.select('registrations','order=created_at.desc'),x=>item(x.event_id,'Member '+x.user_id+' · '+date(x.created_at)));break;
-  case 'applications':body+=rows(await A.select('applications','order=created_at.desc'),x=>item(x.programme,x.message+' · '+x.status+' · '+x.user_id,['reviewing','accepted','declined'].map(v=>button(v,'app-review',x.id+'|'+v)).join('')));break;
-  case 'members':body+=rows(await A.select('profiles','order=created_at.desc'),x=>item(x.alias,x.role,x.role==='admin'?'':button(x.role==='team'?'Make participant':'Grant team access','role',x.id+'|'+(x.role==='team'?'participant':'team'))));break;
-  case 'tasks':body+=form('task',field('Task title','title','text','maxlength="160"')+area('Description','description',3000)+submit('Publish task'))+rows(await A.select('tasks','order=created_at.desc'),x=>item(x.title,x.description,button(x.open?'Close':'Reopen',x.open?'task-close':'task-open',x.id)))+'<h3>Review submitted work</h3>'+rows(await A.select('task_claims','status=eq.submitted'),x=>item(x.task_id,'Member '+x.user_id,button('Approve','task-review',x.task_id+'|'+x.user_id+'|approved')+button('Return','task-review',x.task_id+'|'+x.user_id+'|returned')));break;
-  case 'results':{let events=(await A.select('events','published=eq.true&starts_at=lte.'+id(new Date().toISOString()))).map(x=>[x.id,x.title]),members=await memberOptions();body+=events.length&&members.length?form('result',select('Event','event_id',events)+select('Member','user_id',members)+select('Verified outcome','outcome',['win','loss'])+submit('Record / correct result')):note('Create a published past event and participant account first.');body+=rows(await A.select('results','order=recorded_at.desc'),x=>item(x.outcome,'Event '+x.event_id+' · Member '+x.user_id));break}
-  case 'gallery':body+=form('gallery',field('Caption','title','text','maxlength="160"')+'<label>Public image (JPEG, PNG, WebP, max 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>'+note('Only upload photos you have rights and consent to publish. Images are PUBLIC immediately.')+submit('Upload and publish'))+rows(await A.select('gallery_assets','order=created_at.desc'),x=>item(x.title,x.object_path));break;
-  case 'certificates':body+=form('certificate',select('Member','user_id',await memberOptions())+field('Certificate title','title','text','maxlength="160"')+submit('Issue certificate'))+rows(await A.select('certificates','order=issued_at.desc'),x=>item(x.title,(x.revoked?'Revoked':'Code: '+x.code)+' · '+x.user_id,x.revoked?'':button('Revoke','revoke-cert',x.id)));break;
+  case 'announcements':{
+   description='Create and publish updates for the community.';
+   const list=await A.select('announcements','order=created_at.desc');
+   editor=composer('New announcement',form('news',field('Title','title','text','maxlength="160" placeholder="Announcement title"')+field('Category','category','text','maxlength="60" placeholder="e.g. News"')+area('Announcement','body',5000)+check('published','Publish now')+submit('Create announcement')));
+   records=collection('Announcements',list,x=>record(x.title,x.category+' · '+date(x.created_at),x.published?'Published':'Draft',button(x.published?'Unpublish':'Publish',x.published?'unpublish-news':'publish-news',x.id)),'No announcements yet. Create your first update.');break;
+  }
+  case 'events':{
+   description='Publish events and manage registration.';
+   const [list,regs,members]=await Promise.all([A.select('events','order=starts_at.asc'),A.select('registrations','order=created_at.desc'),profiles()]);const names=mapNames(members),events=Object.fromEntries(list.map(x=>[x.id,x.title]));
+   editor=composer('New event',form('event',field('Event title','title','text','maxlength="160"')+area('Description','description',5000)+field('Start time (your local timezone)','starts_at','datetime-local')+check('published','Publish now')+check('registration_open','Allow registration')+submit('Create event')));
+   records=collection('Events',list,x=>record(x.title,date(x.starts_at)+' · '+(x.registration_open?'Registration open':'Registration closed'),x.published?'Published':'Draft',button(x.published?'Unpublish':'Publish',x.published?'unpublish-event':'publish-event',x.id)+button(x.registration_open?'Close registration':'Open registration',x.registration_open?'close-event':'open-event',x.id)))+collection('Registrations',regs,x=>record(events[x.event_id]||'Event', (names[x.user_id]||'Member')+' · '+date(x.created_at),'Registered'));break;
+  }
+  case 'applications':{
+   description='Review submitted programme applications.';
+   const [list,members]=await Promise.all([A.select('applications','order=created_at.desc'),profiles()]);const names=mapNames(members);
+   records=collection('Applications',list,x=>record(x.programme,(names[x.user_id]||'Member')+' — '+x.message,x.status,['reviewing','accepted','declined'].filter(v=>v!==x.status).map(v=>button(v[0].toUpperCase()+v.slice(1),'app-review',x.id+'|'+v)).join('')));break;
+  }
+  case 'members':{
+   description='Manage team access and participant roles.';
+   records=collection('Members',await profiles(),x=>record(x.alias,'Community account',x.role,x.role==='admin'?'':button(x.role==='team'?'Make participant':'Grant team access','role',x.id+'|'+(x.role==='team'?'participant':'team'))));break;
+  }
+  case 'tasks':{
+   description='Publish assignments and review submitted work.';
+   const [list,claims,members]=await Promise.all([A.select('tasks','order=created_at.desc'),A.select('task_claims','status=eq.submitted'),profiles()]);const names=mapNames(members),tasks=Object.fromEntries(list.map(x=>[x.id,x.title]));
+   editor=composer('New task',form('task',field('Task title','title','text','maxlength="160"')+area('Description','description',3000)+submit('Publish task')));
+   records=collection('Assignments',list,x=>record(x.title,x.description,x.open?'Open':'Closed',button(x.open?'Close':'Reopen',x.open?'task-close':'task-open',x.id)))+collection('Submitted work',claims,x=>record(tasks[x.task_id]||'Task',names[x.user_id]||'Member','Submitted',button('Approve','task-review',x.task_id+'|'+x.user_id+'|approved')+button('Return','task-review',x.task_id+'|'+x.user_id+'|returned')));break;
+  }
+  case 'results':{
+   description='Record verified outcomes and update participant standings.';
+   const [events,members,list]=await Promise.all([A.select('events','published=eq.true&starts_at=lte.'+id(new Date().toISOString())),profiles(),A.select('results','order=recorded_at.desc')]);const names=mapNames(members),titles=Object.fromEntries(events.map(x=>[x.id,x.title]));
+   editor=composer('Record result',events.length&&members.length?form('result',select('Event','event_id',events.map(x=>[x.id,x.title]))+select('Member','user_id',options(members))+select('Verified outcome','outcome',['win','loss'])+submit('Record / correct result')):note('Create a published past event and participant account first.'));
+   records=collection('Results',list,x=>record(titles[x.event_id]||'Event',(names[x.user_id]||'Member')+' · '+date(x.recorded_at),x.outcome));break;
+  }
+  case 'gallery':{
+   description='Upload images you have permission to publish.';
+   const list=await A.select('gallery_assets','order=created_at.desc');
+   editor=composer('Upload photograph',form('gallery',field('Caption','title','text','maxlength="160"')+'<label>Public image (JPEG, PNG, WebP, max 5 MB)<input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required></label>'+note('Only upload approved public photos.')+submit('Upload and publish')));
+   records='<div class="iu-collection"><div class="iu-collection-head"><h3>Gallery photos</h3><span>'+list.length+'</span></div>'+(list.length?'<div class="iu-gallery-records">'+list.map(x=>'<figure><img src="'+esc(A.galleryUrl(x.object_path))+'" alt="'+esc(x.title)+'" loading="lazy"><figcaption>'+esc(x.title)+'</figcaption></figure>').join('')+'</div>':'<div class="iu-empty"><span aria-hidden="true">—</span><p>No uploaded photographs yet.</p></div>')+'</div>';break;
+  }
+  case 'certificates':{
+   description='Issue credentials and revoke invalid certificates.';
+   const [members,list]=await Promise.all([profiles(),A.select('certificates','order=issued_at.desc')]);const names=mapNames(members);
+   editor=composer('Issue certificate',form('certificate',select('Member','user_id',options(members))+field('Certificate title','title','text','maxlength="160"')+submit('Issue certificate')));
+   records=collection('Issued certificates',list,x=>record(x.title,(names[x.user_id]||'Member')+' · '+(x.revoked?'Certificate revoked':'Code: '+x.code),x.revoked?'Revoked':'Valid',x.revoked?'':button('Revoke','revoke-cert',x.id)));break;
+  }
  }
- return section('Administration workspace',note('Manage records belonging to this independent backend. Never import private official records without authorization.')+body);
+ return '<section class="iu-admin-workspace iu-management">'+nav+'<div class="iu-management-main"><div class="iu-management-title"><div><h2>'+esc(tabNames[adminTab]||'Administration')+'</h2><p>'+esc(description)+'</p></div></div><div class="iu-management-columns '+(editor?'':'iu-management-single')+'">'+editor+'<div class="iu-records">'+records+'</div></div></div></section>';
 }
 window.iuMount=mount;
+syncHeader();
 })();

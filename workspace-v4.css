@@ -1,0 +1,243 @@
+.iu-connected{margin:3rem auto;max-width:1200px;padding:0 clamp(1rem,3vw,2.5rem);color:inherit}
+.iu-panel{margin:0 0 2rem;padding:clamp(1rem,3vw,2rem) 0;border-top:1px solid var(--line,#8190ad55)}
+.iu-panel h2{margin:.65rem 0 1rem;font-size:clamp(1.5rem,3vw,2.25rem)}
+.iu-panel h3{margin:1.5rem 0 .5rem}
+.iu-note,.iu-row p{opacity:.8;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.iu-form{display:grid;gap:1rem;max-width:650px;margin:1rem 0 1.5rem}
+.iu-form label{display:grid;gap:.4rem;font-weight:600}
+.iu-form input:not([type=checkbox]),.iu-form select,.iu-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line,#8190ad88);border-radius:8px;background:var(--panel,transparent);color:inherit;padding:.8rem;font:inherit}
+.iu-form .iu-check{display:flex;align-items:center;gap:.5rem}
+.iu-form button{justify-self:start}
+.iu-actions,.iu-tabs{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.iu-tabs button[aria-pressed=true]{background:#335bd9;color:#fff}
+.iu-list{display:grid;gap:0;margin:1rem 0}
+.iu-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line,#8190ad55)}
+.iu-row>div:first-child{min-width:0;flex:1}.iu-row strong{overflow-wrap:anywhere}
+.iu-row p{margin:.35rem 0 0}
+.iu-status{min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.iu-error{color:#b23b4b;font-weight:600}
+@media(max-width:680px){.iu-row{align-items:flex-start;flex-direction:column}.iu-actions{flex-wrap:wrap}}
+.iu-territory{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.iu-territory>button,.iu-claimed{border:1px solid var(--line);min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:8px;font-size:12px;padding:5px;overflow-wrap:anywhere;min-width:0}
+.iu-claimed{background:#335bd9;color:white}.iu-claimed small{font-size:10px;text-align:center}
+.iu-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.iu-gallery figure{margin:0}.iu-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px}.iu-gallery figcaption{margin:.5rem 0}
+@media(max-width:600px){.iu-territory{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Connected account refresh: auth, logged-in state and administration. */
+.iu-connected{margin:1rem auto 3rem;padding:0;max-width:1200px}
+.iu-status:empty{display:none}
+.iu-status:not(:empty){border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;max-width:none}
+.iu-admin-route>div[hidden],.iu-admin-route>section[hidden]{display:none!important}
+.iu-nav-account{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.iu-nav-login,.iu-nav-logout{font-size:13px;font-weight:700;white-space:nowrap;padding:8px 12px;border-radius:8px}
+.iu-nav-login{background:var(--a);color:white}
+.iu-nav-login:hover{color:white;text-decoration:none;filter:brightness(.94)}
+.iu-nav-logout{border:1px solid var(--line);color:var(--ink)}
+.iu-nav-logout:hover{color:var(--accent)}
+.iu-auth-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border:1px solid var(--line);border-radius:20px;overflow:hidden;min-height:480px;margin:18px 0 40px}
+.iu-auth-brand{position:relative;isolation:isolate;overflow:hidden;background:#132e73;color:#fff;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:70px}
+.iu-auth-brand h1{color:white;font-size:clamp(50px,6vw,86px);letter-spacing:-.07em;margin:0 0 22px;line-height:.99}
+.iu-auth-brand p{color:#dbe7ff;font-size:17px;line-height:1.5;max-width:30ch;margin:0}
+.iu-auth-mark{font-size:44px;line-height:1}
+.iu-auth-network{position:absolute;z-index:-1;right:-20%;top:-8%;width:78%;aspect-ratio:1;border:1px solid #91b6ff30;border-radius:50%;box-shadow:0 0 0 42px #91b6ff10,0 0 0 85px #91b6ff0c,0 0 0 125px #91b6ff08}
+.iu-auth-network i{position:absolute;width:10px;height:10px;border-radius:100%;background:#a8c7ff}
+.iu-auth-network i:nth-child(1){top:15%;left:20%}.iu-auth-network i:nth-child(2){bottom:13%;left:20%}.iu-auth-network i:nth-child(3){top:48%;left:0}.iu-auth-network i:nth-child(4){top:48%;right:0}.iu-auth-network i:nth-child(5){bottom:10%;right:20%}
+.iu-auth-panel{padding:clamp(25px,4vw,55px);align-self:center;min-width:0}
+.iu-auth-panel h2{font-size:clamp(24px,2.2vw,34px);margin:0 0 25px;line-height:1.15}
+.iu-auth-panel .iu-form{gap:16px;max-width:none;margin:0 0 18px}
+.iu-auth-panel .iu-form label{margin:0;gap:8px}
+.iu-auth-panel .iu-form input{height:48px;margin:0;border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--bg) 92%,var(--ink));}
+.iu-auth-panel .iu-password-toggle{justify-self:end;font-size:13px;padding:0;color:var(--accent);margin-top:-8px}
+.iu-auth-actions{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0}
+.iu-auth-actions>*{flex:1;text-align:center;min-width:125px}
+.iu-auth-actions .cta{padding:13px 20px}
+.iu-outline{padding:11px 16px;border:1px solid var(--line);border-radius:10px;font-weight:650;white-space:nowrap;}
+.iu-link{color:var(--accent);font-weight:650;padding-left:0;font-size:14px}
+.iu-auth-panel .iu-note{font-size:13px;line-height:1.55;margin:16px 0 8px}
+.iu-account-head{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:20px 0 30px;margin:8px 0 28px}
+.iu-account-id{display:flex;align-items:center;gap:18px;min-width:0}
+.iu-avatar{flex:none;width:68px;height:68px;background:var(--a);color:#fff;border-radius:18px;display:grid;place-items:center;font-size:32px;font-weight:800}
+.iu-account-role{font-size:12px;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--accent)}
+.iu-account-head h1{font-size:clamp(30px,3.7vw,47px);margin:5px 0;line-height:1}
+.iu-account-head .iu-account-meta{font-size:13px;color:var(--sub);margin:0;overflow-wrap:anywhere}
+.iu-account-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.iu-admin-workspace{padding:0;border-top:0;margin-bottom:3rem}
+.iu-admin-sectionhead{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.iu-admin-sectionhead h2{font-size:28px;margin:0 0 16px}
+.iu-admin-sectionhead span{color:var(--sub);font-size:13px}
+.iu-admin-workspace .iu-tabs{padding:10px 0 17px;border-bottom:1px solid var(--line);gap:8px;margin-bottom:24px}
+.iu-admin-workspace .iu-tabs button{border:1px solid var(--line);border-radius:8px;font-size:14px;font-weight:650;padding:10px 15px}
+.iu-admin-workspace .iu-form{max-width:760px;gap:16px;padding:20px;border:1px solid var(--line);border-radius:14px}
+.iu-admin-workspace .iu-form label{margin:0}
+.iu-admin-workspace .iu-form input:not([type=checkbox]),.iu-admin-workspace .iu-form select,.iu-admin-workspace .iu-form textarea{margin:0;background:color-mix(in srgb,var(--bg) 92%,var(--ink));}
+.iu-admin-workspace .iu-form textarea{min-height:120px;height:120px}
+.iu-form .iu-check{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:fit-content;white-space:nowrap}
+.iu-form .iu-check input[type="checkbox"]{width:18px;height:18px;margin:0;padding:0;flex-shrink:0;accent-color:var(--a)}
+@media(max-width:1050px){.iu-nav-logout{padding:7px 9px}.iu-nav-login{padding:7px 9px}nav .aud{display:none}}
+@media(max-width:660px){.iu-auth-shell{grid-template-columns:1fr;min-height:0;border-radius:14px}.iu-auth-brand{gap:24px;padding:25px}.iu-auth-brand h1{font-size:44px;margin:0 0 10px}.iu-auth-brand p{font-size:14px}.iu-auth-mark{font-size:30px}.iu-auth-panel{padding:24px}.iu-account-head{align-items:flex-start;flex-direction:column;gap:16px}.iu-avatar{width:52px;height:52px;border-radius:12px;font-size:24px}.iu-account-id{gap:12px}.iu-admin-sectionhead{align-items:flex-start;flex-direction:column;gap:0}.iu-admin-workspace .iu-form{padding:14px}.iu-nav-account{gap:4px}.iu-nav-login{font-size:11px;padding:5px 7px}.iu-nav-logout{font-size:11px;padding:5px 7px}nav .gallerylink{display:none}}
+@media(max-width:390px){.iu-nav-account .iu-nav-login{display:none}.iu-nav-account:has(.iu-nav-login:only-child) .iu-nav-login{display:block}nav .brand{font-size:16px}.iu-nav-logout{padding:5px}}
+
+/* Editorial account and administration workspace — no new backend dependencies. */
+.iu-auth-v3{min-height:530px;max-width:1050px;margin:25px auto 42px;grid-template-columns:1fr 1fr;border-radius:4px;box-shadow:0 12px 45px #091b4a0b}
+.iu-auth-v3 .iu-auth-brand{background:linear-gradient(180deg,#10234b25 0%,#10234bea 75%),url("photos/core-community.jpg") center 40%/cover;color:#fff;padding:38px;justify-content:space-between;gap:50px}
+.iu-auth-v3.iu-auth-admin .iu-auth-brand{background:linear-gradient(180deg,#10234b20 0%,#10234be8 80%),url("photos/professionals.jpg") center/cover}
+.iu-auth-v3 .iu-auth-brand h1{font-size:clamp(42px,5vw,68px);letter-spacing:-.065em;line-height:1.02;color:#fff;margin-bottom:18px}
+.iu-auth-v3 .iu-auth-brand h1 em{color:#b9d1ff;text-decoration:none}
+.iu-auth-v3 .iu-auth-brand p{font-size:15px;color:#e5ecfa;max-width:32ch}
+.iu-auth-v3 .iu-auth-mark{font-size:34px;filter:drop-shadow(0 2px 8px #0005)}
+.iu-auth-v3 .iu-auth-panel{background:color-mix(in srgb,var(--bg) 94%,var(--ink) 3%);padding:44px;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.iu-auth-v3 .iu-auth-inner{width:100%;max-width:355px}
+.iu-auth-v3 .iu-auth-panel h2{font-size:33px;line-height:1.1;letter-spacing:-.055em;color:var(--ink);margin:0 0 9px}
+.iu-auth-v3 .iu-auth-explain{font-size:14px;color:var(--sub);margin:0 0 28px;max-width:none;line-height:1.5}
+.iu-auth-mode{display:flex;border-bottom:1px solid var(--line);gap:24px;margin:0 0 26px}
+.iu-auth-mode button{padding:0 0 10px;color:var(--sub);font-size:14px;font-weight:650;border-bottom:2px solid transparent}
+.iu-auth-mode button[aria-pressed=true]{border-color:var(--a);color:var(--accent)}
+.iu-auth-v3 .iu-form label{font-size:13px;font-weight:650;gap:7px}
+.iu-auth-v3 .iu-form input{border-radius:4px;background:var(--bg);height:46px;font-size:14px}
+.iu-pass-field{position:relative;min-width:0;display:block}
+.iu-auth-v3 .iu-pass-field input{padding-right:62px;width:100%}
+.iu-auth-v3 .iu-pass-field .iu-password-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);padding:5px;margin:0;font-size:12px;font-weight:700;line-height:1}
+.iu-auth-v3 .iu-auth-primary{width:100%;display:flex;align-items:center;justify-content:space-between;border-radius:4px;padding:14px 16px;margin:10px 0 0;font-size:14px}
+.iu-auth-v3 .iu-link{margin-top:14px;font-size:13px}
+.iu-auth-v3 .iu-note{font-size:12px;margin-top:14px}
+.iu-account-v3{padding:18px 0 24px;margin:0 0 24px;border-bottom:1px solid var(--line)}
+.iu-account-v3 .iu-workspace-heading{font-size:13px;letter-spacing:.025em;font-weight:650;color:var(--sub);margin:0 0 5px}
+.iu-account-v3 h1{font-size:clamp(33px,4.1vw,54px);letter-spacing:-.06em;margin:0}
+.iu-account-v3 .iu-account-id{gap:11px;flex-wrap:wrap;justify-content:flex-end}
+.iu-account-v3 .iu-avatar{border-radius:50%;width:38px;height:38px;font-size:17px}
+.iu-account-v3 .iu-account-role{font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700}
+.iu-account-v3 .iu-account-meta{font-size:11px;max-width:180px}
+.iu-account-v3 .iu-outline{font-size:12px;padding:9px 12px;border-radius:4px}
+.iu-account-v3 .iu-account-actions{gap:6px;margin-left:8px}
+.iu-management{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:495px;border:1px solid var(--line);margin:0 0 40px;border-radius:4px;background:color-mix(in srgb,var(--bg) 96%,var(--ink));padding:0}
+.iu-admin-nav{background:color-mix(in srgb,var(--bg) 94%,var(--ink));border-right:1px solid var(--line);padding:17px 12px;min-width:0}
+.iu-admin-nav-group{margin:0 0 18px}
+.iu-admin-nav-group h3{color:var(--sub);font-size:10px;letter-spacing:.10em;text-transform:uppercase;font-weight:750;margin:8px 11px 7px;line-height:1.3}
+.iu-admin-nav-group button{display:flex;align-items:center;text-align:left;gap:11px;width:100%;padding:11px 10px;margin:2px 0;font-weight:650;font-size:13px;color:var(--sub);border-left:3px solid transparent;border-radius:3px}
+.iu-admin-nav-group button:hover{background:color-mix(in srgb,var(--a) 8%,transparent);color:var(--ink);text-decoration:none}
+.iu-admin-nav-group button[aria-pressed=true]{background:color-mix(in srgb,var(--a) 13%,var(--bg));border-left-color:var(--a);color:var(--accent)}
+.iu-nav-symbol{font-size:16px;line-height:1;min-width:16px;display:inline-block;text-align:center;color:var(--accent)}
+.iu-nav-current{margin-left:auto;font-size:18px;line-height:1}
+.iu-management-main{min-width:0;padding:25px 26px 30px}
+.iu-management-title{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:20px;margin:0 0 25px}
+.iu-management-title h2{font-size:33px;line-height:1.07;letter-spacing:-.045em;margin:0 0 8px}
+.iu-management-title p{font-size:13px;color:var(--sub);margin:0;line-height:1.5}
+.iu-management-columns{display:grid;grid-template-columns:minmax(235px,.83fr) minmax(0,1fr);gap:25px;align-items:start}
+.iu-management-columns.iu-management-single{display:block}
+.iu-management-columns>*{min-width:0}
+.iu-composer{border-right:1px solid var(--line);padding-right:24px}
+.iu-composer h3,.iu-collection-head h3{font-size:17px;letter-spacing:-.025em;line-height:1.15;margin:0}
+.iu-management .iu-form{background:transparent;border:0;border-radius:0;padding:0;margin:16px 0 0;gap:14px;max-width:none}
+.iu-management .iu-form label{font-size:12px;font-weight:700;line-height:1.4;gap:6px;min-width:0}
+.iu-management .iu-form input:not([type=checkbox]),.iu-management .iu-form textarea,.iu-management .iu-form select{border-radius:4px;background:var(--bg);padding:10px 11px;font-size:13px;line-height:1.5;min-width:0}
+.iu-management .iu-form textarea{height:108px;min-height:108px;resize:vertical}
+.iu-management .iu-form .cta{font-size:13px;padding:12px 15px;border-radius:4px;justify-self:stretch;text-align:center;margin-top:3px}
+.iu-management .iu-form .iu-check{gap:9px;font-weight:600;margin:0;width:fit-content}
+.iu-management .iu-form .iu-check input{width:16px;height:16px;margin:0;padding:0}
+.iu-collection{margin:0 0 26px}
+.iu-collection-head{display:flex;align-items:center;justify-content:space-between;padding:0 0 13px;gap:8px;border-bottom:1px solid var(--line)}
+.iu-collection-head span{font-size:12px;color:var(--sub);font-weight:650;font-variant-numeric:tabular-nums}
+.iu-record{padding:15px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start;justify-content:space-between}
+.iu-record-main{min-width:0;flex:1}
+.iu-record-main strong{display:block;font-size:14px;font-weight:750;line-height:1.3;overflow-wrap:anywhere}
+.iu-record-main p{font-size:12px;color:var(--sub);margin:5px 0 0;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.iu-record-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;max-width:49%}
+.iu-record-tag{font-size:10px;font-weight:750;color:var(--sub);border:1px solid var(--line);padding:3px 7px;border-radius:3px;text-transform:capitalize;white-space:nowrap}
+.iu-record-tag:is([data-state=published],[data-state=registered],[data-state=valid],[data-state=accepted],[data-state=open],[data-state=win]){border-color:#25897566;color:#187965;background:#27977e12}
+.dark .iu-record-tag:is([data-state=published],[data-state=registered],[data-state=valid],[data-state=accepted],[data-state=open],[data-state=win]){color:#88dfc6}
+.iu-record-tag:is([data-state=declined],[data-state=revoked],[data-state=loss]){color:#b74751;border-color:#b7475166;background:#b7475110}
+.dark .iu-record-tag:is([data-state=declined],[data-state=revoked],[data-state=loss]){color:#f5a5ad}
+.iu-record-actions{display:flex;align-items:center;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.iu-record-actions button{font-size:11px;padding:5px 8px;line-height:1.3;border:1px solid var(--line);border-radius:3px;background:var(--bg);font-weight:650}
+.iu-record-actions button:hover{background:color-mix(in srgb,var(--a) 10%,var(--bg));text-decoration:none}
+.iu-empty{padding:27px 13px;text-align:center;border-bottom:1px solid var(--line);color:var(--sub)}
+.iu-empty span{font-size:27px;color:var(--accent);display:block;line-height:1.3}
+.iu-empty p{font-size:13px;margin:6px auto 0;max-width:32ch}
+.iu-gallery-records{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding-top:12px}
+.iu-gallery-records figure{margin:0;min-width:0}
+.iu-gallery-records img{aspect-ratio:4/3;width:100%;object-fit:cover;display:block;border-radius:3px}
+.iu-gallery-records figcaption{font-size:12px;margin:5px 0 0;overflow-wrap:anywhere}
+@media(max-width:970px){.iu-management{grid-template-columns:174px minmax(0,1fr)}.iu-management-main{padding:20px}.iu-management-columns{grid-template-columns:1fr;gap:28px}.iu-composer{border-right:0;border-bottom:1px solid var(--line);padding:0 0 22px}}
+@media(max-width:720px){.iu-auth-v3{grid-template-columns:1fr;min-height:0}.iu-auth-v3 .iu-auth-brand{padding:26px;min-height:205px;gap:24px;background-position:center 45%}.iu-auth-v3 .iu-auth-brand h1{font-size:39px;margin:0 0 7px}.iu-auth-v3 .iu-auth-brand p{font-size:13px}.iu-auth-v3 .iu-auth-panel{padding:27px}.iu-account-v3{align-items:flex-start;flex-direction:column;gap:12px}.iu-account-v3 .iu-account-id{justify-content:flex-start}.iu-management{grid-template-columns:1fr;min-height:0}.iu-admin-nav{display:flex;overflow-x:auto;gap:12px;padding:10px;border:0;border-bottom:1px solid var(--line)}.iu-admin-nav-group{flex:none;margin:0;display:flex;align-items:center;gap:4px}.iu-admin-nav-group h3{display:none}.iu-admin-nav-group button{width:auto;white-space:nowrap;padding:8px 10px;border-left:0;border-bottom:2px solid transparent}.iu-admin-nav-group button[aria-pressed=true]{border-bottom-color:var(--a)}.iu-nav-current,.iu-nav-symbol{display:none}.iu-management-main{padding:16px}.iu-management-title h2{font-size:27px}.iu-record{flex-wrap:wrap}.iu-record-right{max-width:100%;flex-direction:row;align-items:center;flex-wrap:wrap;justify-content:flex-end}.iu-record-main{min-width:160px}}
+
+/* Dedicated full-page account experience: separate from the public editorial pages. */
+#iu-workspace-nav{display:none}
+body.iu-dedicated > .toolbar,body.iu-dedicated > footer{display:none!important}
+body.iu-dedicated > header nav{width:100%;max-width:none;padding:0 clamp(16px,3vw,42px);height:68px;gap:16px;background:var(--bg)}
+body.iu-dedicated > header nav>button:not(.brand):not([onclick="settings()"]){display:none}
+body.iu-dedicated > header nav .brand{margin-right:auto}
+body.iu-dedicated #iu-workspace-nav{display:flex;align-items:center;gap:12px}
+.iu-workspace-nav button{font-size:13px;color:var(--sub);font-weight:600;white-space:nowrap}
+.iu-workspace-nav button:hover{color:var(--accent)}
+body.iu-dedicated .iu-nav-account .iu-nav-login{display:none}
+body.iu-dedicated .iu-nav-account .iu-nav-logout{display:block;font-size:13px;padding:8px 12px}
+body.iu-dedicated .iu-workspace-page{width:100%;max-width:none;margin:0;min-height:calc(100vh - 68px);padding:0}
+.iu-dedicated-host{max-width:none;margin:0;padding:0;min-height:calc(100vh - 68px)}
+.iu-dedicated-host>.iu-status:not(:empty){margin:14px clamp(16px,3vw,40px)}
+body.iu-dedicated .iu-auth-v3{width:100%;max-width:none;min-height:calc(100vh - 68px);margin:0;border:0;border-radius:0;box-shadow:none;grid-template-columns:1.02fr .98fr}
+body.iu-dedicated .iu-auth-v3 .iu-auth-brand{background:linear-gradient(180deg,#0d1d4a15,#10234baf 56%,#10234bf0),url("delhi/delhi0.jpg") center center/cover;padding:clamp(25px,5vw,76px);min-height:calc(100vh - 68px);justify-content:space-between}
+body.iu-dedicated .iu-auth-v3.iu-auth-admin .iu-auth-brand{background:linear-gradient(180deg,#0d1d4a25,#10234bbf 58%,#10234bf5),url("delhi/delhi2.jpg") center center/cover}
+body.iu-dedicated .iu-auth-v3 .iu-auth-brand h1{font-size:clamp(52px,6vw,92px);max-width:12ch}
+body.iu-dedicated .iu-auth-v3 .iu-auth-brand p{font-size:17px;line-height:1.5;max-width:32ch}
+body.iu-dedicated .iu-auth-v3 .iu-auth-panel{background:color-mix(in srgb,var(--bg) 96%,var(--ink) 2%);padding:clamp(26px,6vw,88px);min-width:0}
+body.iu-dedicated .iu-auth-v3 .iu-auth-inner{max-width:420px;width:100%}
+body.iu-dedicated .iu-auth-v3 .iu-auth-panel h2{font-size:clamp(32px,3.2vw,44px)}
+body.iu-dedicated .iu-auth-v3 .iu-auth-panel .iu-auth-explain{margin:0 0 28px}
+body.iu-dedicated .iu-auth-v3 .iu-form input{height:52px;font-size:15px;border-radius:7px}
+body.iu-dedicated .iu-auth-v3 .iu-form label{font-size:14px}
+body.iu-dedicated .iu-auth-primary{font-size:15px;min-height:50px;border-radius:7px}
+body.iu-dedicated .iu-form .iu-auth-primary span{font-size:19px}
+body.iu-dedicated .iu-management{grid-template-columns:243px minmax(0,1fr);border:0;border-radius:0;margin:0;min-height:calc(100vh - 68px);background:var(--bg)}
+body.iu-dedicated .iu-admin-nav{display:block;overflow-x:visible;border:0;border-radius:0;padding:30px 19px;background:#10234b;color:#e8efff}
+.iu-sidebar-title{margin:0 0 30px;padding:0 13px}
+.iu-sidebar-title strong{display:block;font-size:19px;letter-spacing:-.035em;line-height:1.15;color:white}
+.iu-sidebar-title span{display:block;font-size:12px;color:#a6b9df;margin-top:5px}
+body.iu-dedicated .iu-admin-nav-group h3{color:#a4b6da;font-size:10px;letter-spacing:.1em;display:block;margin:0 11px 9px}
+body.iu-dedicated .iu-admin-nav-group{margin-bottom:24px;display:block}
+body.iu-dedicated .iu-admin-nav-group button{color:#d3e1ff;padding:13px 11px;margin:3px 0;width:100%;border-left:3px solid transparent;border-bottom:0;border-radius:5px}
+body.iu-dedicated .iu-admin-nav-group button:hover{color:white;background:#ffffff0e}
+body.iu-dedicated .iu-admin-nav-group button[aria-pressed=true]{border-color:#6495ed;background:#ffffff16;color:white}
+body.iu-dedicated .iu-nav-symbol{color:#adc7ff;display:inline-block}
+body.iu-dedicated .iu-nav-current{display:inline}
+body.iu-dedicated .iu-management-main{width:100%;max-width:1500px;padding:clamp(20px,3.4vw,46px)}
+body.iu-dedicated .iu-management-title{padding:3px 0 24px;margin:0 0 28px;gap:14px;align-items:center}
+body.iu-dedicated .iu-management-title h1{font-size:clamp(37px,4vw,57px);letter-spacing:-.065em;margin:0 0 9px;line-height:1.02}
+body.iu-dedicated .iu-management-title p{max-width:54ch;font-size:14px}
+.iu-admin-identity{display:flex;align-items:center;gap:9px;min-width:0;flex-shrink:0}
+.iu-admin-avatar{display:grid;place-items:center;border-radius:50%;background:var(--a);width:38px;height:38px;font-weight:800;color:white}
+.iu-admin-identity strong{font-size:13px;display:block;line-height:1.2}
+.iu-admin-identity small{display:block;color:var(--sub);font-size:11px;margin-top:4px}
+body.iu-dedicated .iu-management-columns{gap:22px;grid-template-columns:minmax(275px,.8fr) minmax(0,1fr)}
+body.iu-dedicated .iu-management-columns.iu-management-single{display:block}
+body.iu-dedicated .iu-composer{border:1px solid var(--line);border-radius:12px;padding:24px;background:color-mix(in srgb,var(--bg) 97%,var(--ink) 2%)}
+body.iu-dedicated .iu-composer h3,.iu-collection-head h3{font-size:20px}
+body.iu-dedicated .iu-management .iu-form{gap:15px;margin-top:20px}
+body.iu-dedicated .iu-management .iu-form label{font-size:13px}
+body.iu-dedicated .iu-management .iu-form input:not([type=checkbox]),body.iu-dedicated .iu-management .iu-form textarea,body.iu-dedicated .iu-management .iu-form select{border-radius:6px;padding:11px 13px;font-size:14px}
+body.iu-dedicated .iu-management .iu-form .cta{border-radius:6px;font-size:14px;min-height:42px}
+body.iu-dedicated .iu-collection{border:1px solid var(--line);border-radius:12px;padding:22px;background:color-mix(in srgb,var(--bg) 97%,var(--ink) 2%)}
+body.iu-dedicated .iu-collection .iu-record:last-child{border-bottom:0;padding-bottom:2px}
+body.iu-dedicated .iu-record-main strong{font-size:15px}
+body.iu-dedicated .iu-record-main p{font-size:13px}
+body.iu-dedicated .iu-record-actions button{padding:6px 9px;font-size:12px;border-radius:5px}
+body.iu-dedicated .iu-empty{min-height:145px;display:flex;flex-direction:column;justify-content:center;border-bottom:0}
+.iu-member-home{max-width:1280px;margin:0 auto;padding:clamp(20px,4vw,50px)}
+.iu-member-home .iu-account-head{padding-top:0}
+.iu-member-home .iu-account-head h1{font-size:clamp(38px,5vw,65px)}
+.iu-member-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);margin:0 0 32px;padding:14px 0 25px;gap:20px}
+.iu-member-stats>div{display:flex;flex-direction:column;gap:5px}
+.iu-member-stats span{font-size:14px;color:var(--sub)}
+.iu-member-stats strong{font-size:42px;line-height:1.1;letter-spacing:-.045em;color:var(--accent);font-variant-numeric:tabular-nums}
+.iu-member-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.iu-member-panel{border-top:1px solid var(--line);padding:18px 0 25px;min-width:0}
+.iu-member-panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.iu-member-panelhead h2{font-size:23px;letter-spacing:-.04em;margin:0}
+.iu-member-panelhead button{font-size:13px;font-weight:700;color:var(--accent)}
+.iu-member-panel .iu-list{margin:10px 0 0}
+.iu-member-panel .iu-note{font-size:14px;margin-top:15px}
+.iu-member-panel .iu-row p{max-width:none}
+.iu-access-denied{max-width:1200px;padding:32px;margin:auto}
+@media(max-width:1080px){body.iu-dedicated .iu-management{grid-template-columns:200px minmax(0,1fr)}body.iu-dedicated .iu-management-main{padding:25px}body.iu-dedicated .iu-management-columns{grid-template-columns:1fr}body.iu-dedicated .iu-composer{max-width:none}}
+@media(max-width:720px){body.iu-dedicated>header nav{height:60px;gap:5px;padding:0 11px}body.iu-dedicated .iu-workspace-nav{gap:5px}body.iu-dedicated .iu-workspace-nav button{font-size:11px;padding:6px 4px}body.iu-dedicated .iu-workspace-nav .iu-other-workspace{display:none}body.iu-dedicated>header nav>button[onclick="settings()"]{font-size:11px;padding:5px}body.iu-dedicated .iu-nav-account .iu-nav-logout{font-size:11px;padding:5px}
+body.iu-dedicated .iu-auth-v3{grid-template-columns:1fr;min-height:0}body.iu-dedicated .iu-auth-v3 .iu-auth-brand{min-height:240px;padding:25px;gap:23px}body.iu-dedicated .iu-auth-v3 .iu-auth-brand h1{font-size:44px}body.iu-dedicated .iu-auth-v3 .iu-auth-brand p{font-size:14px}body.iu-dedicated .iu-auth-v3 .iu-auth-panel{padding:30px 24px}
+body.iu-dedicated .iu-management{grid-template-columns:1fr}body.iu-dedicated .iu-admin-nav{display:flex;overflow-x:auto;gap:10px;padding:10px 12px}body.iu-dedicated .iu-sidebar-title{display:none}body.iu-dedicated .iu-admin-nav-group{display:flex;margin:0;gap:4px;align-items:center;flex:none}body.iu-dedicated .iu-admin-nav-group h3,body.iu-dedicated .iu-nav-symbol,body.iu-dedicated .iu-nav-current{display:none}body.iu-dedicated .iu-admin-nav-group button{width:auto;white-space:nowrap;border-left:0;border-bottom:2px solid transparent;padding:10px 12px;margin:0}body.iu-dedicated .iu-management-main{padding:18px}body.iu-dedicated .iu-management-title h1{font-size:35px}body.iu-dedicated .iu-admin-identity{display:none}body.iu-dedicated .iu-composer,body.iu-dedicated .iu-collection{padding:16px}.iu-member-home{padding:20px 16px}.iu-member-grid{grid-template-columns:1fr;gap:12px}.iu-member-stats{gap:10px}.iu-member-stats strong{font-size:31px}.iu-member-stats span{font-size:11px}}

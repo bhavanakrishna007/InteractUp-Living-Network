@@ -154,7 +154,14 @@ function homeLink(i) {
 }
 function render() {
   document.title = titles[page] + " · InteractUp";
-  screenEl.className = page ? "inside" : "";
+  const connectedWorkspace = !!window.IU_API?.configured && (page===13 || page===14);
+  document.body.classList.toggle("iu-dedicated", connectedWorkspace);
+  screenEl.className = connectedWorkspace ? "iu-workspace-page" : page ? "inside" : "";
+  if (connectedWorkspace) {
+    screenEl.replaceChildren();
+    if (window.iuMount) window.iuMount();
+    return;
+  }
   if (!page) return renderHome();
   const views = [
     null,
