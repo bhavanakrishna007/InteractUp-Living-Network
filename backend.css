@@ -1,0 +1,24 @@
+.iu-connected{margin:3rem auto;max-width:1200px;padding:0 clamp(1rem,3vw,2.5rem);color:inherit}
+.iu-panel{margin:0 0 2rem;padding:clamp(1rem,3vw,2rem) 0;border-top:1px solid var(--line,#8190ad55)}
+.iu-panel h2{margin:.65rem 0 1rem;font-size:clamp(1.5rem,3vw,2.25rem)}
+.iu-panel h3{margin:1.5rem 0 .5rem}
+.iu-note,.iu-row p{opacity:.8;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.iu-form{display:grid;gap:1rem;max-width:650px;margin:1rem 0 1.5rem}
+.iu-form label{display:grid;gap:.4rem;font-weight:600}
+.iu-form input:not([type=checkbox]),.iu-form select,.iu-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line,#8190ad88);border-radius:8px;background:var(--panel,transparent);color:inherit;padding:.8rem;font:inherit}
+.iu-form .iu-check{display:flex;align-items:center;gap:.5rem}
+.iu-form button{justify-self:start}
+.iu-actions,.iu-tabs{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.iu-tabs button[aria-pressed=true]{background:#335bd9;color:#fff}
+.iu-list{display:grid;gap:0;margin:1rem 0}
+.iu-row{display:flex;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line,#8190ad55)}
+.iu-row>div:first-child{min-width:0;flex:1}.iu-row strong{overflow-wrap:anywhere}
+.iu-row p{margin:.35rem 0 0}
+.iu-status{min-height:1.4em;white-space:pre-wrap;overflow-wrap:anywhere}
+.iu-error{color:#b23b4b;font-weight:600}
+@media(max-width:680px){.iu-row{align-items:flex-start;flex-direction:column}.iu-actions{flex-wrap:wrap}}
+.iu-territory{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.iu-territory>button,.iu-claimed{border:1px solid var(--line);min-height:64px;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:8px;font-size:12px;padding:5px;overflow-wrap:anywhere;min-width:0}
+.iu-claimed{background:#335bd9;color:white}.iu-claimed small{font-size:10px;text-align:center}
+.iu-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}.iu-gallery figure{margin:0}.iu-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:8px}.iu-gallery figcaption{margin:.5rem 0}
+@media(max-width:600px){.iu-territory{grid-template-columns:repeat(3,minmax(0,1fr))}}

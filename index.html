@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    InteractUp · Living Network
+  </title>
+  <link rel="stylesheet" href="base.css" /><link rel="stylesheet" href="visual.css" /><link rel="stylesheet" href="inside.css" /><link rel="stylesheet" href="immersion.css" /><link rel="stylesheet" href="initiatives.css" /><link rel="stylesheet" href="live-projects.css" /><link rel="stylesheet" href="campus-chapters.css" /><link rel="stylesheet" href="speaker-booth.css" /><link rel="stylesheet" href="competition.css" /><link rel="stylesheet" href="circle-leadership.css" /><link rel="stylesheet" href="expansion.css" /><link rel="stylesheet" href="final-pages.css" />
+  <link rel="stylesheet" href="backend.css" />
+  <meta name="description" content="Explore InteractUp’s youth community, programmes, live projects and leadership opportunities. A Living Network hackathon redesign.">
+</head>
+<body>
+  <div class="toolbar">
+    <span>Living Network</span><button onclick="arrange()">Arrange sections ⇅</button
+    ><button onclick="picks()">My layout</button>
+  </div>
+  <header>
+    <nav>
+      <button class="brand" onclick="go(0)"><b>✳</b> InteractUp</button
+      ><button class="aud" onclick="menu(0)">Students ▾</button
+      ><button class="aud" onclick="menu(1)">Colleges ▾</button
+      ><button class="aud" onclick="menu(2)">Partners ▾</button
+      ><button class="aud" onclick="menu(3)">Founders ▾</button
+      ><button class="gallerylink" onclick="go(16)">Gallery</button
+      ><button onclick="menu()">Menu ☰</button><button onclick="settings()">Settings ⚙</button>
+    </nav>
+  </header>
+  <main tabindex="-1"></main>
+  <footer>
+    <span>InteractUp · Hackathon redesign</span><button onclick="go(12)">Contact & apply</button
+    ><button onclick="go(13)">Team login</button><button onclick="go(14)">Admin access</button>
+  </footer>
+  <dialog>
+    <div class="flex">
+      <h2 id="title"></h2>
+      <button onclick="dlg.close()" aria-label="Close">✕</button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <script src="network.js"></script>
+  <script src="data.js"></script>
+  <script src="preview.js"></script>
+  <script src="immersion.js"></script>
+  <script src="initiatives.js"></script>
+  <script src="live-projects.js"></script>
+  <script src="campus-chapters.js"></script>
+  <script src="speaker-booth.js"></script>
+  <script src="competition.js"></script>
+  <script src="circle-leadership.js"></script>
+  <script src="expansion.js"></script>
+  <script src="final-pages.js"></script>
+  <script src="backend-config.js"></script>
+  <script src="backend-api.js"></script>
+  <script src="backend-ui.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
