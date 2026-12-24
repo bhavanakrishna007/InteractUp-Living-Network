@@ -233,10 +233,10 @@ function label(i) {
 }
 function pic(i, c = "") {
   return (
-    '<img class="' +
+    '<img decoding="async" class="' +
     c +
     '" src="photos/' +
-    (i < 13 ? files[i] + ".jpg" : posters[i - 13] + ".png") +
+    (i < 13 ? files[i] + ".jpg" : posters[i - 13] + ".webp") +
     '" alt="' +
     label(i) +
     '">'

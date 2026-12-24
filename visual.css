@@ -2,7 +2,7 @@ main,
 nav,
 footer,
 .toolbar {
-  width: min(92%, 1040px);
+  width: min(92%, 1180px);
 }
 body {
   font-size: 16px;

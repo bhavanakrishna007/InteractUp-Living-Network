@@ -78,7 +78,7 @@ dialog {
   line-height: 1.65;
 }
 .inside .mini {
-  font-family: Arial;
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
   font-weight: bold;
   letter-spacing: 0.12em;
 }
@@ -676,3 +676,8 @@ main:focus {
 .optional h2 {
   margin-top: 18px;
 }
+/* Page finder (Menu or Ctrl/Cmd+K). */
+.menu-search-label{display:block;font-weight:700;margin:14px 0 5px}
+.menu-search{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px}
+.menu-count{font-size:13px;color:var(--sub);margin:9px 0 16px!important}
+.sitemap [hidden]{display:none!important}

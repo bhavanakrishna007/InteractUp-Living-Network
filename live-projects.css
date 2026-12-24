@@ -11,7 +11,7 @@
 .lp-hero-inset{position:absolute;inset:auto 0 0 auto;background:#142347;color:white;width:min(33%,330px);padding:22px 28px}
 .lp-hero-inset>span{font-size:14px;letter-spacing:.035em;display:block}
 .lp-hero-inset strong{font-size:clamp(55px,7vw,92px);font-weight:700;line-height:1;letter-spacing:-.07em;display:block;margin:5px 0}
-.lp-hero-inset strong em{font-family:Arial;font-weight:400;color:#a9bafb;font-style:normal}
+.lp-hero-inset strong em{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:400;color:#a9bafb;font-style:normal}
 .lp-hero-inset p{font-size:14px;margin:10px 0 0;color:#e0e8ff;line-height:1.4}
 .lp-reach{border-bottom:1px solid var(--line);display:grid;grid-template-columns:210px 1fr;gap:20px;align-items:center;padding:20px 0}
 .lp-reach p{font-size:13px;color:var(--sub);margin:5px 0 0;line-height:1.4}

@@ -70,3 +70,6 @@ HTML5, CSS3, vanilla JavaScript, Fetch API, Supabase Auth, PostgreSQL, PostgREST
 
 ## Round 1 submission
 After deployment, include your Pages URL and source repository, walkthrough video, supporting Google Drive materials, project explanation and tools/AI disclosure in the required Word document. This README helps document the project but is not the required Word submission itself.
+
+## Performance & visual polish update
+See UPDATE.md for applying this snapshot to your existing Git repository. The 26 PNG assets were converted to WebP with their original image dimensions retained: local image bytes decreased from 19,336,449 to 3,187,014 (83.5% reduction). Plus Jakarta Sans via Google Fonts is used with a system fallback, the maximum layout width is 1180px, and the searchable Menu supports Ctrl/Cmd+K. Run `node --test tests/*.test.cjs` (15 tests passed). Browser visual QA and live database testing still need to be completed.

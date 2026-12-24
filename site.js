@@ -90,12 +90,34 @@ function menu(i = -1) {
   modal(
     i < 0 ? "Explore InteractUp" : groupsByAudience[i][0],
     i < 0
-      ? `<div class=sitemap>${lists.map(([title, group]) => `<div><h3>${title}</h3>${group.map((j) => navlink(j)).join("")}</div>`).join("")}</div>${rail(B("Appearance", "settings()") + link(forms[0], "WhatsApp") + link(linkedin, "LinkedIn"))}`
+      ? `<label class="menu-search-label" for="menu-search">Find a page</label><input id="menu-search" class="menu-search" type="search" autocomplete="off" placeholder="Search programmes, events, team..." oninput="filterMenu(this.value)" aria-describedby="menu-count"><p id="menu-count" class="menu-count" aria-live="polite">All 20 pages</p><div class=sitemap>${lists.map(([title, group]) => `<div><h3>${title}</h3>${group.map((j) => navlink(j)).join("")}</div>`).join("")}</div>${rail(B("Appearance", "settings()") + link(forms[0], "WhatsApp") + link(linkedin, "LinkedIn"))}`
       : ids[i].map((j) => navlink(j, titles[j], "listlink row")).join("") +
           B("All pages", "menu()", "text"),
   );
   if (i < 0) dlg.classList.add("directory");
 }
+function filterMenu(value) {
+  const match = value.trim().toLowerCase();
+  let total = 0;
+  document.querySelectorAll('.sitemap > div').forEach(group => {
+    let count = 0;
+    group.querySelectorAll('a').forEach(a => {
+      const route = a.getAttribute('href').slice(1);
+      const extra = { 'colleges':'campus chapter college institution', 'booth':'speaking speech practice', 'matchmaker':'find your circle community', 'streak-system':'certificate verification achievements', 'committee':'leadership team core', 'portal':'apply application contact register', 'team':'login account', 'admin':'admin dashboard', 'announcements':'news newsletter', 'immersion':'university immersion delhi' }[route] || '';
+      a.hidden = !(a.textContent.toLowerCase()+' '+route+' '+extra).includes(match);
+      if (!a.hidden) count++;
+    });
+    group.hidden = !count;
+    total += count;
+  });
+  const label = document.getElementById('menu-count');
+  if (label) label.textContent = total ? total+' matching page'+(total===1?'':'s') : 'No matching pages. Try another search.';
+}
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase()==='k') {
+    e.preventDefault(); menu(); document.getElementById('menu-search')?.focus();
+  }
+});
 function go(i) {
   if (dlg.open) dlg.close();
   if (!routes[i]) i = 0;

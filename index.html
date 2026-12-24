@@ -4,11 +4,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
     InteractUp · Living Network
   </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f0f5ff">
   <link rel="stylesheet" href="base.css" /><link rel="stylesheet" href="visual.css" /><link rel="stylesheet" href="inside.css" /><link rel="stylesheet" href="immersion.css" /><link rel="stylesheet" href="initiatives.css" /><link rel="stylesheet" href="live-projects.css" /><link rel="stylesheet" href="campus-chapters.css" /><link rel="stylesheet" href="speaker-booth.css" /><link rel="stylesheet" href="competition.css" /><link rel="stylesheet" href="circle-leadership.css" /><link rel="stylesheet" href="expansion.css" /><link rel="stylesheet" href="final-pages.css" />
   <link rel="stylesheet" href="backend.css" />
   <meta name="description" content="Explore InteractUp’s youth community, programmes, live projects and leadership opportunities. A Living Network hackathon redesign.">
 </head>
 <body>
+  <a class="skip-link" href="#main-content" onclick="event.preventDefault();document.getElementById('main-content').focus();document.getElementById('main-content').scrollIntoView()">Skip to content</a>
   <div class="toolbar">
     <span>Living Network</span><button onclick="arrange()">Arrange sections ⇅</button
     ><button onclick="picks()">My layout</button>
@@ -24,7 +30,7 @@
       ><button onclick="menu()">Menu ☰</button><button onclick="settings()">Settings ⚙</button>
     </nav>
   </header>
-  <main tabindex="-1"></main>
+  <main id="main-content" tabindex="-1"></main>
   <footer>
     <span>InteractUp · Hackathon redesign</span><button onclick="go(12)">Contact & apply</button
     ><button onclick="go(13)">Team login</button><button onclick="go(14)">Admin access</button>

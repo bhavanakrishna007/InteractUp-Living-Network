@@ -1,7 +1,7 @@
 const dispatchStories=[
- {cat:'Milestones', title:'5,000 members and counting',img:'orators_arena.png', desc:'In May 2026, InteractUp reported reaching 5,000 members, completing more than 400 business-case outlines and helping over 300 learners build stage confidence.',cta:0},
+ {cat:'Milestones', title:'5,000 members and counting',img:'orators_arena.webp', desc:'In May 2026, InteractUp reported reaching 5,000 members, completing more than 400 business-case outlines and helping over 300 learners build stage confidence.',cta:0},
  {cat:'Coaching',title:'Fluency Chapters: Monday & Wednesday sessions',img:'fluency.jpg',desc:'Shweta Shukla announced two openings for intensive impromptu speaking and operations coaching. Groups were limited to four learners for focused feedback.',cta:2},
- {cat:'Meetups',title:'Connect Circle: Bengaluru chapter meetup',img:'meetup_bangalore.png',desc:'The Bengaluru chapter announced an in-person mixer for students and working professionals, with CV reviews, referrals and supportive conversations.',cta:0}
+ {cat:'Meetups',title:'Connect Circle: Bengaluru chapter meetup',img:'meetup_bangalore.webp',desc:'The Bengaluru chapter announced an in-person mixer for students and working professionals, with CV reviews, referrals and supportive conversations.',cta:0}
 ];
 let dnFilter='All updates',dnSaved=false,dnQuery='',dnPicks=[];
 try{dnPicks=JSON.parse(localStorage.getItem('dispatch-picks')||'[]');if(!Array.isArray(dnPicks))dnPicks=[]}catch{}
